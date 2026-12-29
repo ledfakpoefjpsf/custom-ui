@@ -521,10 +521,8 @@ void GameListWidget::setCustomBackground()
 		m_background_movie = nullptr;
 	}
 
-	// Get the path to the custom background
-	std::string path = Host::GetBaseStringSettingValue("UI", "GameListBackgroundPath");
-	if (!Path::IsAbsolute(path))
-		path = Path::Combine(EmuFolders::DataRoot, path);
+	// Use the custom Juice WRLD background stored with the PCSX2 resources.
+	std::string path = Path::Combine(QtHost::GetResourcesBasePath(), "images/juice-wrld-background.png");
 
 	// Only try to create background if path are valid
 	if (!path.empty() && FileSystem::FileExists(path.c_str()))
